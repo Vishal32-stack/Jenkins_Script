@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Pull') {
             steps {
-                git branch: 'main', credentialsId: 'github', url: 'https://github.com/Vishal32-stack/aws-cloudwatch-sentinel.git'
+                git branch: 'main', url: 'https://github.com/Vishal32-stack/Jenkins_Script.git'
             }
         }
         stage('Build') {
@@ -14,12 +14,12 @@ pipeline {
         }
         stage('Test') {
             steps {
-                echo 'Testing..'
+                sh 'test -f index.html && test -f style.css'
             }
         }
         stage('Deploy') {
             steps {
-                echo 'Deploying....'
+                sh 'rsync -av --delete --exclude=.git --exclude=sample-script.groovy ./ /var/www/html/'
             }
         }
     }
